@@ -1,0 +1,48 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> unscriptly-monorepo@0.1.0 test
+> npm run test -w @unscriptly/schemas && npm run test:db
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @unscriptly/schemas@0.1.0 test
+> npm run build && node --test tests/*.test.mjs
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> @unscriptly/schemas@0.1.0 build
+> tsc -p tsconfig.json
+
+✔ manifest.v1.json accepts identical valid fixtures and rejects invalid fixtures (18.744335ms)
+✔ ingest-output.v1.json accepts identical valid fixtures and rejects invalid fixtures (11.717182ms)
+✔ committed JSON schemas match generator (11.210895ms)
+✔ ingest input and key reject unsafe shapes (3.084071ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 662.386686
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> unscriptly-monorepo@0.1.0 test:db
+> node --test supabase/tests/migration.test.mjs
+
+▶ foundation migration, RLS, credit debit/retry/refund and relationships
+  ✔ anonymous gallery is published-only and artifacts are private (15.815529ms)
+  ✔ tenant isolation and sensitive column grants (14.098647ms)
+  ✔ atomic debit, retry, conflict, insufficiency, token and refund (30.457603ms)
+  ✔ cross-org remix references and snapshot modifications rejected (9.457837ms)
+✔ foundation migration, RLS, credit debit/retry/refund and relationships (3636.894677ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3874.481957
+
+Native multi-session test: BLOCKED. PostgreSQL 17.12 initialized, but the execution environment denied creation of the local Unix socket. The included native-race.mjs test is not verified; no managed database was contacted.

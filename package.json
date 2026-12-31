@@ -1,0 +1,25 @@
+{
+  "name": "unscriptly-monorepo",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "npm run build -w @unscriptly/schemas && npm run build -w @unscriptly/ast-engine",
+    "typecheck": "npm run typecheck -w @unscriptly/schemas && npm run typecheck -w @unscriptly/ast-engine",
+    "schemas:generate": "npm run generate -w @unscriptly/schemas",
+    "test": "npm run test -w @unscriptly/schemas && npm run test -w @unscriptly/ast-engine && npm run test:db",
+    "test:db": "node --test supabase/tests/migration.test.mjs",
+    "test:db:race": "node supabase/tests/native-race.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "pg": "8.23.1"
+  }
+}

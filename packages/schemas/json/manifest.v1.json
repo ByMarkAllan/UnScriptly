@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "product": {
+      "type": "string",
+      "const": "unscriptly.com"
+    },
+    "listingSlug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "listingVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$"
+    },
+    "gitCommitSha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "visibility": {
+      "type": "string",
+      "enum": [
+        "public_free_preview",
+        "public_paid_kit",
+        "private_org"
+      ]
+    },
+    "licenseTier": {
+      "type": "string",
+      "enum": [
+        "personal_single",
+        "commercial_single",
+        "agency_multi",
+        "enterprise_unlimited"
+      ]
+    },
+    "deployTargets": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "vercel",
+          "netlify",
+          "railway"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "sectionOrder": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^sec_[0-9]+$"
+      },
+      "uniqueItems": true
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+    },
+    "creditsCharged": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "remixId": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "remixVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "dependencies": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "product",
+    "listingSlug",
+    "listingVersion",
+    "gitCommitSha",
+    "visibility",
+    "licenseTier",
+    "deployTargets",
+    "sectionOrder",
+    "sha256",
+    "generatedAt",
+    "creditsCharged"
+  ],
+  "additionalProperties": false,
+  "$id": "https://unscriptly.com/schemas/manifest.v1.json",
+  "title": "UnscriptlyManifest",
+  "dependentRequired": {
+    "remixId": [
+      "remixVersion"
+    ],
+    "remixVersion": [
+      "remixId"
+    ]
+  }
+}
