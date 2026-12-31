@@ -1,7 +1,7 @@
 {
   "name": "unscriptly-monorepo",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "workspaces": [
     "apps/*",
@@ -11,11 +11,11 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "build": "npm run build -w @unscriptly/schemas && npm run build -w @unscriptly/ast-engine",
-    "typecheck": "npm run typecheck -w @unscriptly/schemas && npm run typecheck -w @unscriptly/ast-engine",
+    "build": "npm run build -w @unscriptly/schemas && npm run build -w @unscriptly/ast-engine && npm run build -w @unscriptly/worker && npm run build -w @unscriptly/web",
+    "typecheck": "npm run typecheck -w @unscriptly/schemas && npm run typecheck -w @unscriptly/ast-engine && npm run build -w @unscriptly/schemas && npm run build -w @unscriptly/ast-engine && npm run typecheck -w @unscriptly/worker && npm run typecheck -w @unscriptly/web",
     "schemas:generate": "npm run generate -w @unscriptly/schemas",
-    "test": "npm run test -w @unscriptly/schemas && npm run test -w @unscriptly/ast-engine && npm run test:db",
-    "test:db": "node --test supabase/tests/migration.test.mjs",
+    "test": "npm run test -w @unscriptly/schemas && npm run test -w @unscriptly/ast-engine && npm run test -w @unscriptly/worker && npm run test:db",
+    "test:db": "node --test supabase/tests/migration.test.mjs supabase/tests/ingest.test.mjs",
     "test:db:race": "node supabase/tests/native-race.mjs"
   },
   "devDependencies": {
