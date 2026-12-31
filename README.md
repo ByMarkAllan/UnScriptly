@@ -1,6 +1,6 @@
-# UnScriptly™ — Phase 1 — 0.2
+# UnScriptly™ — Phase 2 — 0.3
 
-Code-first UI gallery, AST Remix Studio, and white-labeled starter exporter. Foundation and AST engine implemented; not a runnable web application yet.
+Code-first UI gallery, AST Remix Studio, and white-labeled starter exporter. Foundation, AST engine and admin ingestion pipeline implemented; gallery UI deferred.
 
 ## Implementation authority
 
@@ -8,8 +8,8 @@ The owner’s current Next.js/React/TypeScript/Tailwind v4/Supabase brief and th
 
 ## Workspace
 
-- `apps/web`: Next.js App Router (reserved).
-- `apps/worker`: isolated ingest worker (reserved).
+- `apps/web`: Next.js App Router admin ingestion API.
+- `apps/worker`: isolated ingest worker (implemented; activation gated).
 - `packages/ast-engine`: AST engine (implemented).
 - `packages/schemas`: implemented Zod contracts, generated Draft 2020-12 schemas and contract tests.
 - `packages/kit-bundler`: deterministic export assembly (reserved).
@@ -32,8 +32,12 @@ The standard DB tests run against disposable PGlite PostgreSQL with minimal Supa
 
 No remote migrations, repository pushes, deployments, or real credentials are included. Do not apply the migration to a shared or production DB without explicit approval and review. A fresh Supabase project is assumed; manually review existing Storage policies before any application. Supabase's own auth and storage schemas are prerequisites.
 
-Phase 2 and later remain unimplemented. See [foundation decisions](docs/FOUNDATION.md).
+Phase 3 and later remain unimplemented. See [foundation decisions](docs/FOUNDATION.md).
 
 ## Phase 1
 
 See [AST engine API and supported boundary](packages/ast-engine/README.md). The approved UnScriptly Supabase project was verified healthy and empty; remote migration is still gated. Resend configuration is deferred until email workflows are required. No production modifications are included.
+
+## Phase 2
+
+See [ingest worker](apps/worker/README.md), [admin API](apps/web/README.md), and [Phase 2 acceptance](docs/PHASE_2.md). Migration 0002 is local-only pending approval.

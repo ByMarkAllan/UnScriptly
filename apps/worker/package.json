@@ -1,1 +1,35 @@
-{"name":"@unscriptly/worker","version":"0.1.0","private":true,"type":"module"}
+{
+  "name": "@unscriptly/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@supabase/supabase-js": "2.121.0",
+    "@tailwindcss/cli": "4.3.5",
+    "@unscriptly/ast-engine": "0.1.0",
+    "@unscriptly/schemas": "0.1.0",
+    "ajv": "8.21.0",
+    "ajv-formats": "3.0.1",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "framer-motion": "15.0.4",
+    "jszip": "3.10.2",
+    "lucide-react": "1.97.0",
+    "playwright": "1.66.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5",
+    "ts-morph": "29.1.1",
+    "zod": "4.6.7"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "start": "node dist/worker.js"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "5.9.3"
+  }
+}
